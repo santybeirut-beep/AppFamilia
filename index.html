@@ -192,6 +192,18 @@
         <button id="tab-trivial" class="nav-tab" onclick="cambiarVista('trivial')">🎯 Trivial Familiar</button>
     </div>
 
+    <!-- Accesos rápidos a la nube casera (Flask en red local) -->
+    <div id="barra-disco-local" style="display: flex; gap: 8px; margin-bottom: 14px;">
+        <a href="http://192.168.1.38:5000/album" target="_blank" rel="noopener"
+           style="flex: 1; text-align: center; padding: 10px; border-radius: 12px; background: #FFFFFF; color: var(--text-main); text-decoration: none; font-size: 13px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            📁 Álbum Familiar
+        </a>
+        <a id="enlace-mi-cofre" href="http://192.168.1.38:5000/cofre/Santy" target="_blank" rel="noopener"
+           style="flex: 1; text-align: center; padding: 10px; border-radius: 12px; background: #FFFFFF; color: var(--primary); text-decoration: none; font-size: 13px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+            🔐 Mi Cofre
+        </a>
+    </div>
+
     <!-- Pantalla de registro inicial -->
     <div id="pantalla-registro" style="display: none; background: #fff; padding: 20px; border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); text-align: center;">
         <h2 style="margin-top: 0; font-size: 1.2rem; color: #1c1c1e;">¡Bienvenido a la familia! 👋</h2>
@@ -894,6 +906,12 @@
             const badge = document.getElementById('badge-usuario');
             const pantallaRegistro = document.getElementById('pantalla-registro');
             const btnEditarPregunta = document.getElementById('btnEditarPregunta');
+            const enlaceCofre = document.getElementById('enlace-mi-cofre');
+            const miembrosCofre = ['Santy', 'Rosarin', 'Peque', 'Pam'];
+            if (enlaceCofre && usuarioGuardado && miembrosCofre.includes(usuarioGuardado)) {
+                enlaceCofre.href = `http://192.168.1.38:5000/cofre/${encodeURIComponent(usuarioGuardado)}`;
+                enlaceCofre.textContent = `🔐 Cofre de ${usuarioGuardado}`;
+            }
 
             if (!badge || !pantallaRegistro) return;
 
